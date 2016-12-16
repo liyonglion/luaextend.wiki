@@ -6,7 +6,7 @@
 ```
 package.cpath = package.cpath .. ";/usr/local/luaextend/path/?.so"
 local path = require("path")
-local isabs = path.Isabe("/tmp")
+local isabs = path.Isabs("/tmp")
 ```
 ##Splitpath
     dir,file = path.Splitpath(path)
