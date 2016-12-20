@@ -159,4 +159,70 @@
 ###Gettype
     filetype = m:Gettype()
     Gettype获取m的文件类型。filetype对应常量所属为filetype的值。
-##open
+##Open Openfile Create
+    Open打开一个文件用于读取。如果操作成功，返回的文件对象的方法可用于读取数据；对应的文件描述符具有lionos.O_RDONLY模式。
+```
+local fd = lionos.Open(file)
+```
+    OpenFile是一个更一般性的文件打开函数，大多数调用者都应用Open或Create代替本函数。它会使用指定的选项（如lionos.O_RDONLY等）、指定的模式（如0666等）打开指定名称的文件。
+```
+local fd = lionos.OpenFile(file, mode, perm)
+```
+    Create采用模式0666（任何人都可读写，不可执行）创建一个名为name的文件，如果文件已存在会截断它（为空文件）。
+```
+local fd = lionos.Create(file)
+```
+###Name
+    local name = fd:Name()
+    Name返回文件名称
+###stat
+    local stat = fd:Stat()
+    local size = stat:Size()
+    Stat返回描述文件file的底层信息。请参考上面的Stat函数
+###Fd
+    local fd = fd:Fd()
+    Fd返回与文件f对应的整数类型的Unix文件描述符。
+###Chdir
+    local err = fd:Chdir()
+    Chdir将当前工作目录修改为f，f必须是一个目录。
+###Chmod
+    local err = fd:Chmod()
+    Chmod修改文件的模式。
+###Chown
+    local err = fd:Chown(uid, gid)
+    Chown修改文件的用户ID和组ID。
+###Sync
+    local err = fd:Sync()
+    Sync递交文件的当前内容进行稳定的存储。一般来说，这表示将文件系统的最近写入的数据在内存中的拷贝刷新到硬盘中稳定保存。
+###Readdir
+    local dir_table,err = fd:Readdir()
+    Readdir读取目录file的内容。file必须为目录。返回包含所有该目录下所有内容的表。
+###Truncate
+    local err = fd:Truncate(size)
+    Truncate改变文件的大小.它会改变当前IO的位置。
+###Read
+    local readmsg, err = fd:Read(readmod)
+    Read方法从file中读取数据并返回。
+    readmod取值："*all"读取file的所有内容 "*line"读取file的一行内容 "*n" n标示数字，读取的字节数
+###Readat
+    local readmsg,err = fd:Read(readmod, offset, whence)
+    Readat方法从file指定的位置读取数据并返回。用法请参考Read。
+###Write
+    local writenum, err = fd:Write(data)
+    Write函数向file中写入data内容。
+###Writeat
+    local writenum, err = fd:Writeat(data)
+    Writeat函数向file指定的位置写入data内容
+###Writestring
+    local writenum ,err = fd:Writestring(data)
+    Writestrin同Write函数。
+###Writestringat
+    local writenum, err = fd:Writestringat(data, offset, whence)
+    Writstringat同Writestringat。
+###Seek
+    local newoffset, err = fd:Seek(offset, whence)
+    Seek设置下一次读/写的位置。offset为相对偏移量，而whence决定相对位置：0为相对文件开头，1为相对当前位置，2为相对文件结尾。
+    它返回新的偏移量（相对开头）和可能的错误。
+###Close
+    fd:Close()
+    关闭file文件描述符。调用者可以不调用该函数，已经设置了对应的元表__gc为该函数。在gc的时候会自动调用。
