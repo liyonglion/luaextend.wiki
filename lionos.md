@@ -175,7 +175,7 @@ local fd = lionos.Create(file)
 ###Name
     local name = fd:Name()
     Name返回文件名称
-###stat
+###Stat
     local stat = fd:Stat()
     local size = stat:Size()
     Stat返回描述文件file的底层信息。请参考上面的Stat函数
